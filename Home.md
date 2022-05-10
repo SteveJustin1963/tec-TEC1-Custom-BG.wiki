@@ -1,3 +1,27 @@
+### chat
+
+- JRH Looks great. What can it do? Do you have a video demo?
+- It can run GB firmware/software, but not play GB games, right?
+- BG It is a tec-compatible computer with a GB cart slot to make use of a GB carts huge ROM and nvRAM capacity. It won't play GB games.
+- The idea behind this is to help you learn how to code CPLD's
+- JEH will you sell a complete kit?
+- are CPLDs as complicated to program as FPGAs?
+- BG I don't have that many spare Z80's or other bits and pieces for full kits. They will include the CPLD's though, pre soldered and programmed.
+- A cpld is a fpga, just a different name (and other differences). Programming needs a $10 usb programmer from ebay (USB Blaster). As for the code, you can use the visual designer where you just drag logic chips and draw wires, or you can code in a specific language. I'll upload all the code here
+- Using a CPLD for address decoding for example means you can fully reconfigure the memory map in seconds and it doesn't have the same issues the original TEC did with address decoding.
+- You can also change how the 7seg driver works, the TEC must constantly refresh the LED's, you *could* code a driver in the CPLD to do that for you to free up the z80 for more important things.
+- And finally, the keypad CPLD - it emulates the original chip but it can also be expanded to hundreds of keys, or even a ps2 keyboard
+
+-JEH can a FPGA be made to emulate a 74C923? If so, can u get FPGAs in 20 pin DIP (or SOIC) packages ?
+- BG yes, the second CPLD on the board emulates the '923 and heaps of room to spare. I've got some dip PCBs coming in a week that'll convert the qfp package to dip 28
+
+- SJ Ben is the circuit private? if not will u release it ? Id like to buy the next version of the pcb when its ready. awsome work.
+- BG 'll upload it in files 
+ 
+
+
+
+
 ### Ben Grimmett
 - they are included and fixed on the next revision, but yes on that revision keyboard pull up row resistors, 
 - and a wire to map the ROM to the ROM and the RAM to the RAM (I had them backwards) which worked fine but may cause confusion if you were to fit the IC's to where the silkscreen says.
