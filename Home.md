@@ -2,20 +2,20 @@
 
 - JRH Looks great. What can it do? Do you have a video demo?
 - It can run GB firmware/software, but not play GB games, right?
-- BG It is a tec-compatible computer with a GB cart slot to make use of a GB carts huge ROM and nvRAM capacity. It won't play GB games.
+- BG It is a TEC-compatible computer with a GB cart slot to make use of a GB carts huge ROM and nvRAM capacity. It won't play GB games.
 - The idea behind this is to help you learn how to code CPLD's
 - JEH will you sell a complete kit?
 - are CPLDs as complicated to program as FPGAs?
-- BG I don't have that many spare Z80's or other bits and pieces for full kits. They will include the CPLD's though, pre soldered and programmed.
-- A cpld is a fpga, just a different name (and other differences). Programming needs a $10 usb programmer from ebay (USB Blaster). As for the code, you can use the visual designer where you just drag logic chips and draw wires, or you can code in a specific language. I'll upload all the code here
+- BG I don't have that many spare Z80's or other bits and pieces for full kits. They will include the CPLD's though, pre-soldered and programmed.
+- A CPLD is a FPGA, just a different name (and other differences). Programming needs a $10 USB programmer from ebay (USB Blaster). As for the code, you can use the visual designer where you just drag logic chips and draw wires, or you can code in a specific language. I'll upload all the code here
 - Using a CPLD for address decoding for example means you can fully reconfigure the memory map in seconds and it doesn't have the same issues the original TEC did with address decoding.
 - You can also change how the 7seg driver works, the TEC must constantly refresh the LED's, you *could* code a driver in the CPLD to do that for you to free up the z80 for more important things.
 - And finally, the keypad CPLD - it emulates the original chip but it can also be expanded to hundreds of keys, or even a ps2 keyboard
 
 -JEH can a FPGA be made to emulate a 74C923? If so, can u get FPGAs in 20 pin DIP (or SOIC) packages ?
-- BG yes, the second CPLD on the board emulates the '923 and heaps of room to spare. I've got some dip PCBs coming in a week that'll convert the qfp package to dip 28
+- BG yes, the second CPLD on the board emulates the '923 and heaps of room to spare. I've got some dip PCBs coming in a week that'll convert the qfp package to dip 28 (A quad flat package (QFP) is a surface-mounted integrated circuit package with "gull wing" leads extending from each of the four sides.) https://en.wikipedia.org/wiki/Quad_flat_package
 
-- SJ Ben is the circuit private? if not will u release it ? Id like to buy the next version of the pcb when its ready. awsome work.
+- SJ Ben is the circuit private? if not will u release it ? Id like to buy the next version of the PCB when its ready. awesome work.
 - BG 'll upload it in files 
  
 
@@ -26,15 +26,15 @@
 - they are included and fixed on the next revision, but yes on that revision keyboard pull up row resistors, 
 - and a wire to map the ROM to the ROM and the RAM to the RAM (I had them backwards) which worked fine but may cause confusion if you were to fit the IC's to where the silkscreen says.
 - IIRC that EEPROM also has a modified monitor with a couple of erase/copy/write routines in it to copy from ram to a GB cart.
-- the SCH isn't for that pcb. I'll send you the correct sch/gerbers 
-- Disregard, that github is for the DIP cpld
+- the SCH isn't for that pcb. I'll send you the correct schematics / Gerber's 
+- Disregard, that github is for the DIP CPLD
 - I have a copy of the updated monitor with the routines though. If you can dump that one, you should see the new code down the bottom.
 
 ### chats
-- SJ 2x22 socket? thats whats i use for addons in my work. i love your suggestion. cart looks like 2x32, thats ok/better.
+- SJ 2x22 socket? that's whats i use for add-ons in my work. i love your suggestion. cart looks like 2x32, thats ok/better.
 - BG its 1 x 32
 - MJ I love it! Is that all the technical specs we have? Got a link to where we can buy them or do you have a stash?
-- BG they're literally gameboy game carts - we have them in our store for like $8, I'll grab you the $4 link. 
+- BG they're literally Gameboy game carts - we have them in our store for like $8, I'll grab you the $4 link. 
 - MJ mate I’d rather pay $8 from a local than $4 and god knows when/if it turns up!
 
 - SJ looked on aliexpress. its like $40 usd, pls send ur link.
@@ -43,34 +43,34 @@
 ![](https://github.com/SteveJustin1963/tec-GBA-BG/blob/main/pics/Pokemon%20GBC%20Games%20Series%2016%20Bit%20Video%20Game%20Cartridge%20Console%20Card%20Classic%20Game%20Collect%20Colorful%20Version%20English%20Language_Game%20Collection%20Cards_%20-%20AliExpress_page-0001.jpg)
 
 - BG now these probably don't have the battery inside, for that you'll want a cart with the game 'perfect dark', 
-- these are a little more expensive at USD$4.50 ea shipped to AU, 
-- or you can add your own coin cell/ holder / rechargable battery if thats the way you want to go. 
+- these are a little more expensive at USD $4.50 ea shipped to AU, 
+- or you can add your own coin cell/ holder / rechargeable battery if that's the way you want to go. 
 - Or, replace the SRAM with FRAM. 
 - SJ this is a good solution and price, now for the how part.
 
 ![](https://github.com/SteveJustin1963/tec-GBA-BG/blob/main/pics/216936971_10158192456405869_8650335024998492542_n.jpg)
 
 - BG clock isn't used on these, nor is audio_in. 
-- reset can be tied to z80 reset, it just sets the banks to 00's. 
-- WR and RD are for writing and reading to sram/flash/banking. 
-- CS is asserted when you want to access the sram. 
-- its otherwise z80 compatible in timings and all that good stuff. Just feed it 5v and gnd. 
-- There's also a 9600bps modem cart for the GB, 
+- reset can be tied to X80 reset, it just sets the banks to 00's. 
+- WR and RD are for writing and reading to SRAM/flash/banking. 
+- CS is asserted when you want to access the SRAM. 
+- its otherwise X80 compatible in timings and all that good stuff. Just feed it 5v and gnd. 
+- There's also a 9600 bps modem cart for the GB, 
 - IR transceiver carts, 
 - ultrasonic fish finder, 
-- aprilia scooter ecu interface, 
+- Aprilia scooter ecu interface, www.aprilia.com
 - all kinds of really odd devices.
 
 ![](https://github.com/SteveJustin1963/tec-GBA-BG/blob/main/pics/214411736_10158192478090869_7950355688786903180_n.jpg)
 
 - MDJ Great idea. Do you have a link for the connector or a part number? 
-- BG You can grab them from us at $2 a pop, or i'll grab the ali link https://www.aliexpress.com/item/1005002017281326.html  
+- BG You can grab them from us at $2 a pop, or i'll grab the https://www.aliexpress.com/item/1005002017281326.html  
 - Thats bulk, but they're also available in singles
 
 ![](https://github.com/SteveJustin1963/tec-GBA-BG/blob/main/pics/241389135_10158286503960869_3780352322921528001_n.jpg)
 
 - SG Other than writing to memory locations to manage it rather than using IO, these look good.
-- BG No IO on the gameboy, but you could redirect IO / Address writes to make it do what you want at the hardware level
+- BG No IO on the Gameboy, but you could redirect IO / Address writes to make it do what you want at the hardware level
 
 - CJ This is a pretty good idea Ben Grimmett, surely you did not just realise this crossover today?😉
 - BG I may have dabbled with these carts once or twice before 
@@ -85,21 +85,21 @@
 - so we can set any memory map we like, even IO mapping. 
 - Best to use off the shelf stuff though
 - CJ Sure, but once you have the slot for the cart anything is possible.😁
-- BG it takes up so little realestate on the board 
+- BG it takes up so little real-estate on the board 
 - and at a dollar it makes sense to drop one in. 
 - One day we may be sharing games and code on carts!
 - CJ I might just email you the card image
 - I can't see any downside, is there any? 
 - It's very retro that's for sure! 
 - When can we have it?
-- BG send over the image, unless you want the tec bootloader on there?
-- CJ I do have a USB cart, I think it has LSDJ on it, another project that fell by the wayside...
-- BG what brand? The dragon cart and drag'n'drop would be awesome for dev
+- BG send over the image, unless you want the TEC1 boot-loader on there?
+- CJ I do have a USB cart, I think it has LSDJ on it, another project that fell by the wayside...(www.littlesounddj.com - Little Sound Dj is a Game Boy music sequencer used by video game musicians, Grammy winners, and chiptune virtuosos over the world.) 
+- BG what brand? The dragon cart and drag'n'drop would be awesome for development
 - CJ It's the EMS one. Had it for a while, can't remember when I got it.
 
 
 - AM So if this looks like 64k on the bus, and I map a bunch of them into 16M physical space, my mind boggles at the total capacity
-- BG if you're after a little more room, you can also get 32mbyte Flash + 128kbyte SRAM, battery backed
+- BG if you're after a little more room, you can also get 32M byte Flash + 128k byte SRAM, battery backed
 - AM if you have a link that would be welcome. I might stick a few in for library routines.
 - BG That's a lot of libraries!!! '22in1' gbc carts will get you what you're looking for
 - AM I am wanting to try running a Z-80 as a multi user system with very high level programming functions. 
