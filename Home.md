@@ -41,21 +41,10 @@ So if this looks like 64k on the bus, and I map a bunch of them into 16M physica
 ### this cartridge is it
 when it comes to all the RAM or ROM the TEC would address?  Or are you still thinking of having a particular address space (like I have above) dedicated to the GB cartridge, which would mean a bit of tom-foolery would be required to access all the addressable memory off the cart. My opinion is, don't build it with a fixed memory map  OK... but I don't know what that looks like. I haven't seen a schematic from anyone that I can start designing the PCB for. it means there is no address decoding, just the bus goes to an expansion, the user can add their own idea of a perfect memory map. Given a GBC cart has all its own decoding, you could plug that in and have an instant system with 4MB of ROM, 32KB of RAM, decoded correctly for no bus congestion. With a little re-working of the monitor it'll boot and run just fine off a cart too. 
 
-### building a system
-Craig Jones was. 
-- MJ I've been designing my own for a while, hence the TEC-2014 moniker.
-- BG you should make a GBC - 2014 card! you'll shake up the 2014 industry!
-
-
-- CJ I sure am going to have a go at this! Got what I need on order, I already have a few bits and pieces. 
-- Sorry I didn't recognise the Joey Jr V2cc Cart Flasher in the top right of your picture above! 
-- Maybe a better pic and a link may help others who want to have a go at this find it.
-- BG edited the post with links to ours, chinese and competitors products
-
-- MJ For those interested, here are some website I found that discuss the memory map of the Gameboy. 
-- Pretty interesting the way the implemented it.
+### memory map of the Gameboy
 - http://gameboy.mongenel.com/dmg/asmmemmap.html
 - https://raphaelstaebler.medium.com/memory-and-memory...
 - https://b13rg.github.io/Gameboy-MBC-Analysis/
 - DuoDreamer's Dreamscape   https://GAMEBOY.MONGENEL.COM
-- BG just fyi, all chinese carts use the mbc5 memory mapper
+- all chinese carts use the mbc5 memory mapper
+
